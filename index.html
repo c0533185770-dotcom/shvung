@@ -105,12 +105,12 @@ footer{background:var(--sky);padding:clamp(36px,5vw,72px) var(--g) 0;overflow:hi
 @media(max-width:620px),(max-aspect-ratio:1/1){#hero{min-height:0}#hero h1{line-height:1.06}#hero h1>span>span{display:block}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .buy{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}.buy .go{margin:0}.tag{color:inherit;font-weight:700;font-size:clamp(20px,2vw,28px);padding:10px 4px;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
-#price{background:var(--ink);color:var(--lemon);border-radius:28px;padding:20px 34px 24px;display:grid;justify-items:center;flex:none;transform-origin:50% -30px;animation:hang 3.4s ease-in-out infinite alternate;scroll-margin:90px}#price span{font-weight:500;font-size:19px;color:var(--white)}#price b{font-weight:900;font-size:clamp(84px,10vw,150px);line-height:1;white-space:nowrap}
+#price{background:var(--ink);color:var(--lemon);border-radius:28px;padding:20px 34px 24px;display:grid;justify-items:center;flex:none;transform-origin:50% -30px;animation:hang 3.4s ease-in-out infinite alternate;scroll-margin:90px}#price span{font-weight:500;font-size:19px;color:var(--white)}#price .per{font-weight:700;font-size:26px;color:var(--lemon);line-height:1.2}#price b{font-weight:900;font-size:clamp(84px,10vw,150px);line-height:1;white-space:nowrap}
 @keyframes hang{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}@media(prefers-reduced-motion:reduce){#price{animation:none}}
 </style></head><body>
 <nav aria-label="ראשי"><a class="logo" href="#hero">שוונג</a><div class="links"><a href="#play">לכתוב</a><a href="#draw">לצייר</a><a href="#lanes">משקלים</a><a href="#col">צבע</a><a href="#abc">כל האותיות</a></div><button class="pill" id="stop" aria-pressed="false">עצירה</button></nav>
 <main>
-<section id="hero"><h1 aria-label="יש אותיות שעומדות. יש אותיות שסוחפות."><span aria-hidden="true"><span>יש אותיות</span> <span>שעומדות.</span></span><span aria-hidden="true"><span>יש אותיות</span> <span><span id="sw"></span></span></span></h1><div class="buy"><a class="go" href="#play">תנו לו מילה</a><a class="tag" href="#price">כל המשפחה ב־<bdi>20 ₪</bdi></a></div></section>
+<section id="hero"><h1 aria-label="יש אותיות שעומדות. יש אותיות שסוחפות."><span aria-hidden="true"><span>יש אותיות</span> <span>שעומדות.</span></span><span aria-hidden="true"><span>יש אותיות</span> <span><span id="sw"></span></span></span></h1><div class="buy"><a class="go" href="#play">תנו לו מילה</a><a class="tag" href="#price"><bdi>80 ₪</bdi> למשקל</a></div></section>
 <section id="play" class="sec"><h2>תכתבו לי משהו</h2><p class="lead">לחצו על המילים והחליפו אותן בשלכם. אפשר גם רק לעבור מעליהן ולראות אותן קופצות.</p>
 <div class="sheet"><div id="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="כתיבה בפונט שוונג" spellcheck="false" dir="auto"></div><div class="row tips" id="sent" role="group" aria-label="משפטים מוכנים"></div></div>
 <div class="ctl" id="ctl"></div></section>
@@ -122,7 +122,7 @@ footer{background:var(--sky);padding:clamp(36px,5vw,72px) var(--g) 0;overflow:hi
 <div id="tiles"></div><div id="pal" role="group" aria-label="צירופי צבע"></div></section>
 <section id="abc" class="sec"><h2>כל הנבחרת</h2><div class="row" id="tabs" role="group" aria-label="קבוצת אותיות"></div><div class="gw"><div id="show"><span></span></div><div id="grid"></div></div></section>
 </main>
-<footer><div id="big" aria-hidden="true"></div><div class="end"><div><h2>פונט שלא יודע לעמוד במקום</h2><p class="lead">עברית ואנגלית, חמישה משקלים, מספרים, סימנים וניקוד מלא. שוונג, 2027.</p></div><div id="price"><span>כל המשפחה, חמישה משקלים</span><b><bdi>20 ₪</bdi></b></div></div></footer>
+<footer><div id="big" aria-hidden="true"></div><div class="end"><div><h2>פונט שלא יודע לעמוד במקום</h2><p class="lead">עברית ואנגלית, חמישה משקלים, מספרים, סימנים וניקוד מלא. שוונג, 2027.</p></div><div id="price"><span>חמישה משקלים לבחירה</span><b><bdi>80 ₪</bdi></b><span class="per">למשקל</span></div></div></footer>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(v,a,b)=>Math.min(b,Math.max(a,v)),w50=v=>Math.round(cl(v,300,900)/50)*50;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let run=!calm;
