@@ -226,4 +226,12 @@ const setStop=()=>{$('#stop').setAttribute('aria-pressed',!run);$('#stop').textC
 const fit=()=>{fitHero();mid();szCv();fight();paint();tint();race()};live();fit();swoop(0);ink(0);let W0=innerWidth;addEventListener('resize',fit);
 document.fonts.ready.then(()=>{fit();requestAnimationFrame(tick)});
 Promise.all([300,350,400,450,500,550,600,650,700,750,800,850,900].map(w=>document.fonts.load(w+' 20px Shvung','שa'))).then(()=>{for(const k in mw)delete mw[k];fit()});
-}</script></body></html>
+}</script><script>/*stats*/(()=>{const U='https://script.google.com/macros/s/AKfycbyej2iQhYmuh5_ejNSGuRdz4G5TjwPOcM6dynY018g3c_kbLyO6R1ivsFl_r0yAx9M-/exec';let me;try{if(/[?&]me=1/.test(location.search))localStorage.shvMe=1;me=localStorage.shvMe}catch(e){}if(me||navigator.webdriver&&!window.__t)return;
+const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>(b%36).toString(36)).join(''),g=new Set();let b=0,ms=0,t=document.hidden?0:performance.now(),last='';
+const send=()=>{if(t){const n=performance.now();ms+=n-t;t=document.hidden?0:n}const q=JSON.stringify({i:id,s:Math.round(ms/1e3),m:matchMedia('(pointer:coarse)').matches?1:0,g:[...g].join(''),b});if(q==last)return;last=q;if(!(navigator.sendBeacon&&navigator.sendBeacon(U,q)))fetch(U,{method:'POST',mode:'no-cors',keepalive:true,body:q}).catch(()=>{})};
+const Z={w:'#ed,#sent',s:'#ctl',d:'#cv,#dw,#dr,#dc',m:'#duel,#mix',c:'#tiles,#pal,#wells,#word,#mixc',l:'#tabs,#grid'};
+const hit=e=>{if(!e.isTrusted||!e.target.closest)return;for(const k in Z)if(e.target.closest(Z[k]))g.add(k);if(e.type=='click'&&e.target.closest('#buy')){b=1;send()}};
+for(const k of['click','input','pointerdown'])document.addEventListener(k,hit,true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)send();else t=performance.now()});addEventListener('pagehide',send);
+setTimeout(send,1500);let n=0;const h=setInterval(()=>{if(!document.hidden)send();if(++n>40)clearInterval(h)},3e4)})();/*stats-end*/</script>
+</body></html>
